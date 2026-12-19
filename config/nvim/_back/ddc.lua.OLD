@@ -1,0 +1,48 @@
+vim.lsp.config('*', {
+	capabilities = require("ddc_source_lsp").make_client_capabilities(),
+})
+vim.fn.["ddc#custom#patch_global"]({
+	ui = 'pum',
+	autoCompleteEvants = {
+		'InsertEnter',
+		'TextChangedI',
+		'TextChangedP',
+	},
+	sources = {
+		'lsp',
+		'around',
+		'vsnip',
+		'skkeleton',
+	},
+	souceOptions = {
+		- = {
+			matchers = {'matcher_head'},
+			sorters = {'sorter_rank'},
+			converters = {'converter_remove_ovarlap'},
+		},
+		["around"] = {mark = '[A]',},
+		["lsp"] = {
+			isVolatile = true,
+			mark = '[LSP]',
+			forceCompletionPattern = {[['\.\w*|:\w*|->\w*']]},
+		},
+		["vsnip"] = {mark = '[vsnip]',},
+		["skkeleton"] = {
+			mark = '[Skkeletom]',
+			matchers = [],
+			sorters = [],
+			converters = [],
+			isVolatile = true,
+			minAutoCompleteLength = 1,
+		},
+	},
+	sourceParams = {
+		["around"] = {maxsize = 500,},
+		["lsp"] = {
+			snipetEngine = vim.fn["denops#callback#register"](function(body) vim.fn["vsnip#anonymous"](body) end),
+			enableResolveItem = true,
+			enableAdditionalTextEdit = true,
+		},
+	},
+})
+vim.fn["ddc#enable"]()

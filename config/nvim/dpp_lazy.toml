@@ -1,0 +1,155 @@
+#### dein_lazy.toml
+
+[[plugins]] # toml syntax
+ repo = 'cespare/vim-toml'
+ on_ft = 'toml'
+
+[[plugins]] # For Rust
+ repo = 'rust-lang/rust.vim'
+ on_ft = 'rust'
+ 
+ [[plugins]]
+ repo = 'ixru/nvim-markdown'
+ on_ft = 'markdown'
+
+[[plugins]] # For Color num Back (Fork Ver.)
+ repo = 'catgoose/nvim-colorizer.lua'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require('colorizer').setup()
+'''
+
+[[plugins]] # For Indent
+ repo = 'lukas-reineke/indent-blankline.nvim'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require("plugins.indent-blankline")
+'''
+[[plugins]]
+ repo = 'ya2s/nvim-cursorline'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require("plugins.nvim-cursorline")
+'''
+### For AutoPairs
+[[plugins]]
+ repo = 'cohama/lexima.vim'
+ on_event = 'BufEnter'
+ on_i = 1
+
+#[[plugins]]
+# repo = 'windwp/nvim-autopairs'
+# on_event = 'BufEnter'
+# on_i = 1
+# lua_source = '''
+# require("nvim-autopairs").setup {}
+#'''
+[[plugins]]
+ repo = 'kylechui/nvim-surround'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require("nvim-surround").setup{}
+ '''
+ 
+ ## For Emmet
+# [[plugins]]
+# repo = 'mattn/emmet-vim'
+# on_event = 'BufEnter'
+# on_i = 1
+ 
+### For LSP ###
+[[plugins]]
+ repo = 'neovim/nvim-lspconfig'
+ on_event = 'BufEnter'
+ lua_source = '''
+ '''
+[[plugins]]
+ repo = 'hrsh7th/vim-vsnip'
+ on_event = 'BufEnter'
+[[plugins]]
+ repo = 'Shougo/pum.vim'
+ on_event = 'BufEnter'
+[[plugins]]
+ repo = 'Shougo/ddc-ui-pum'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'matsui54/denops-popup-preview.vim'
+ on_event = 'BufEnter'
+ lua_source = '''
+ vim.fn['popup_preview#enable']()
+ '''
+[[plugins]]
+ repo = 'matsui54/denops-signature_help'
+ on_event = 'BufEnter'
+ lua_source = '''
+ vim.g.signature_help_config = {
+	contentStyle = "full",
+	viewStyle = "floating",
+ }
+ vim.fn['signature_help#enable']()
+ '''
+# [[plugins]]
+#  repo = 'Shougo/ddc-ui-native'
+#  on_event = 'InsertEnter'
+#  on_source = 'ddc.vim'
+ 
+[[plugins]]
+ repo = 'Shougo/ddc.vim'
+ on_event = 'InsertEnter'
+ depends = ['denops.vim']
+ lua_source = '''
+ require("plugins.ddc")
+ '''
+ 
+ ## For Skkeleton
+[[plugins]]
+ repo = 'vim-skk/skkeleton'
+ on_event = 'BufEnter'
+ on_i = 1
+ lua_source = '''
+require("plugins.skkeleton")
+'''
+
+ ## For Ddc Souces
+[[plugins]]
+ repo = 'Shougo/ddc-source-around'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-matcher_head'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-sorter_rank'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-converter_remove_overlap'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'uga-rosa/ddc-source-vsnip'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'uga-rosa/ddc-source-lsp-setup'
+ on_source = 'ddc.vim'
+ lua_source = '''
+ require("ddc_source_lsp_setup").setup()
+ '''
+[[plugins]]
+ repo = 'Shougo/ddc-source-lsp'
+ on_source = 'ddc.vim'
+ lua_source = '''
+ local lsp_names = {
+	'clangd',
+	'rust_analyzer',
+	'pyright',
+	'lua_ls',
+	'denols',
+	'vtsls',
+	'intelephense',
+	'html',
+	'cssls',
+	'astro',
+	'emmet_language_server',
+  'bashls',
+ }
+  
+ vim.lsp.enable(lsp_names)
+'''

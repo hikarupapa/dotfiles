@@ -1,0 +1,11 @@
+#[[plugins]]
+# repo = 'windwp/nvim-autopairs'
+# #on_event  = 'BufEnter'
+# on_i = 1
+# lua_source = '''
+# require('nvim-autopairs').setup{}
+#'''
+[[plugins]]
+ repo = 'cohama/lexima'
+ on_i = 1
+ 

@@ -1,0 +1,81 @@
+#### For Denops
+[[plugins]]
+ repo = 'vim-denops/denops.vim'
+[[plugins]]
+ repo = 'vim-denops/denops-helloworld.vim'
+### For ColorScheam
+[[plugins]]
+ repo = 'cocopon/iceberg.vim'
+ lua_source = '''
+ vim.cmd("colorscheme iceberg")
+ '''
+[[plugins]]
+ repo = 'rose-pine/neovim'
+ lua_source = '''
+ vim.cmd("colorscheme rose-pine-moon")
+ '''
+
+### For Japanese Help
+[[plugins]]
+ repo = 'vim-jp/vimdoc-ja'
+
+### For Fern
+[[plugins]]
+ repo = 'antoinemadec/FixCursorHold.nvim'
+[[plugins]]
+ repo = 'lambdalisue/nerdfont.vim'
+[[plugins]]
+ repo = 'lambdalisue/fern.vim'
+ lua_source = '''
+ require("plugins.fern")
+ '''
+[[plugins]]
+ repo = 'lambdalisue/fern-renderer-nerdfont.vim'
+[[plugins]]
+ repo = 'lambdalisue/glyph-palette.vim'
+# [[plugins]] ##旧neovim用
+#  repo = 'antoinemadec/FixCursorHold.nvim'
+
+### ステータスライン
+# [[plugins]]
+#  repo = 'itchyny/lightline.vim'
+[[plugins]]
+ repo = 'nvim-lualine/lualine.nvim'
+ lua_source = '''
+ require("plugins.lualine")
+ '''
+[[plugins]]
+ repo = 'nvim-tree/nvim-web-devicons'
+
+### For Telescope
+[[plugins]]
+ repo = 'nvim-telescope/telescope.nvim'
+ depends = ['plenary.nvim']
+[[plugins]]
+ repo = 'nvim-lua/plenary.nvim'
+[[plugins]]
+ repo = 'nvim-treesitter/nvim-treesitter'
+ rev = 'main'
+ hook_post_update = '''
+	TSUpdate
+ '''
+ lua_source = '''
+ require("plugins.nvim-treesitter")
+ '''
+### カーソル位置によってコンテキストを変える
+[[plugins]]
+ repo = 'osyo-manga/vim-precious'
+ depends = ['context_filetype.vim']
+[[plugins]]
+ repo = 'Shougo/context_filetype.vim'
+
+### 全角文字表示用
+[[plugins]]
+ repo = 'rbtnn/vim-ambiwidth'
+
+### 閉じタグ
+#[[plugins]]
+# repo = 'windwp/nvim-ts-autotag'
+# lua_source = '''
+# require('nvim-ts-autotag').setup()
+# '''

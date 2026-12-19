@@ -1,0 +1,236 @@
+#### dein_lazy.toml
+
+[[plugins]] # toml syntax
+ repo = 'cespare/vim-toml'
+ on_ft = 'toml'
+
+[[plugins]] # For Rust
+ repo = 'rust-lang/rust.vim'
+ on_ft = 'rust'
+ 
+ [[plugins]]
+ repo = 'ixru/nvim-markdown'
+ on_ft = 'markdown'
+
+[[plugins]] # For Color num Back
+ repo = 'norcalli/nvim-colorizer.lua'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require('colorizer').setup()
+'''
+
+[[plugins]] # For Indent
+ repo = 'lukas-reineke/indent-blankline.nvim'
+ on_event = 'BufEnter'
+ lua_source = '''
+ local highlight = {
+    "RainbowRed",
+    "RainbowYellow",
+    "RainbowBlue",
+    "RainbowOrange",
+    "RainbowGreen",
+    "RainbowViolet",
+    "RainbowCyan",
+ }
+ 
+ local hooks = require "ibl.hooks"
+ hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
+    vim.api.nvim_set_hl(0, "RainbowRed", { fg = "#E06C75" })
+    vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
+    vim.api.nvim_set_hl(0, "RainbowBlue", { fg = "#61AFEF" })
+    vim.api.nvim_set_hl(0, "RainbowOrange", { fg = "#D19A66" })
+    vim.api.nvim_set_hl(0, "RainbowGreen", { fg = "#98C379" })
+    vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
+    vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
+ end)
+ 
+ require("ibl").setup { indent = { highlight = highlight } }
+'''
+[[plugins]]
+ repo = 'ya2s/nvim-cursorline'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require('nvim-cursorline').setup {
+  cursorline = {
+    enable = true,
+    timeout = 1000,
+    number = false,
+  },
+  cursorword = {
+    enable = true,
+    min_length = 3,
+    hl = { underline = true },
+  }
+}
+'''
+### For AutoPairs
+[[plugins]]
+ repo = 'cohama/lexima.vim'
+ on_event = 'BufEnter'
+ on_i = 1
+#[[plugins]]
+# repo = 'windwp/nvim-autopairs'
+# on_event = 'BufEnter'
+# on_i = 1
+# lua_source = '''
+# require("nvim-autopairs").setup {}
+#'''
+[[plugins]]
+ repo = 'kylechui/nvim-surround'
+ on_event = 'BufEnter'
+ lua_source = '''
+ require("nvim-surround").setup{}
+ '''
+ 
+ ## For Emmet
+ [[plugins]]
+ repo = 'mattn/emmet-vim'
+ on_event = 'BufEnter'
+ on_i = 1
+ 
+### For LSP ###
+[[plugins]]
+ repo = 'neovim/nvim-lspconfig'
+ on_event = 'BufEnter'
+[[plugins]]
+ repo = 'hrsh7th/vim-vsnip'
+ on_event = 'BufEnter'
+[[plugins]]
+ repo = 'Shougo/pum.vim'
+ on_event = 'BufEnter'
+[[plugins]]
+ repo = 'Shougo/ddc.vim'
+ on_event = 'InsertEnter'
+ depends = ['denops.vim']
+ hook_source = '''
+ call ddc#custom#patch_global('ui', 'pum')
+ call ddc#custom#patch_global('autoCompleteEvents', ['InsertEnter', 'TextChangedI','TextChangedP',])
+ call ddc#custom#patch_global('sources', ['lsp', 'around', 'vsnip', 'skkeleton'])
+ call ddc#custom#patch_global('sourceOptions', {
+      \ '_': {
+      \ 'matchers': ['matcher_head'],
+      \ 'sorters': ['sorter_rank'],
+      \ 'converters': ['converter_remove_overlap'],
+      \ },
+      \ 'around': {'mark': '[A]'},
+      \ 'lsp': {
+      \ 'mark': '[LSP]',
+      \ 'forceCompletionPattern': '\.\w*|:\w*|->\w*',
+      \ },
+	  \ 'vsnip': {
+	  \ 'mark': '[vsnip]',
+	  \ },
+	  \ 'skkeleton': {
+	  \ 'mark': '[Skkeleton]',
+	  \ 'matchers': [],
+	  \ 'sorters': [],
+	  \ 'converters': [],
+	  \ 'isVolatile': v:true,
+	  \ 'minAutoCompleteLength': 1,
+	  \ },
+      \ })
+
+ call ddc#custom#patch_global('sourceParams', {
+      \ 'around': {'maxSize': 500},
+	  \ 'lsp': {
+	  \   'snippetEngine': denops#callback#register({
+	  \   		body -> vsnip#anonymous(body)
+	  \   }),
+	  \   'enableResolveItem': v:true,
+	  \   'enableAdditionalTextEdit': v:true,
+	  \  }
+      \ })
+ call ddc#enable()
+ '''
+ 
+ ## For Skkeleton
+[[plugins]]
+ repo = 'vim-skk/skkeleton'
+ on_event = 'BufEnter'
+ on_i = 1
+ lua_source = '''
+ vim.fn['skkeleton#config']({
+  globalDictionaries = {
+    "C:/Users/dgs00208/.cache/skk/SKK-JISYO.L",
+    "C:/Users/dgs00208/.cache/skk/SKK-JISYO.geo",
+    "C:/Users/dgs00208/.cache/skk/SKK-JISYO.jinmei",
+    "C:/Users/dgs00208/.cache/skk/SKK-JISYO.law"
+  },
+  eggLikeNewline = true,
+  keepState = true,
+  showCandidatesCount = 2,
+  registerConvertResult = true,
+ })
+ vim.fn['skkeleton#register_keymap']('input', '/', 'abbrev')
+'''
+
+ ## For Ddc Souces
+[[plugins]]
+ repo = 'Shougo/ddc-ui-pum'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-source-around'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-matcher_head'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-sorter_rank'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-filter-converter_remove_overlap'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'uga-rosa/ddc-source-vsnip'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'uga-rosa/ddc-source-lsp-setup'
+ on_source = 'ddc.vim'
+[[plugins]]
+ repo = 'Shougo/ddc-source-lsp'
+ on_source = 'ddc.vim'
+ lua_source = '''
+ local nvim_lsp = require('lspconfig')
+ require("ddc_source_lsp_setup").setup()
+ nvim_lsp.clangd.setup({
+   capabilities = capabilities,
+ })
+ nvim_lsp.rust_analyzer.setup({
+   capabilities = capabilities,
+ })
+ nvim_lsp.pyright.setup({
+   capabilities = capabilities,
+ })
+ nvim_lsp.lua_ls.setup({
+   capabilities = capabilities,
+   settings = {
+     lua = {
+	   diagnostics = {
+	     globals = { 'vim' },
+	   },
+	 },
+	 workspace = {
+	   ignoreDir = {
+		 "C:\\Users\\dgs00208",
+	   },
+	 },
+   },
+ })
+ local deno_opts = {capabilities = capabilities,}
+
+ nvim_lsp.denols.setup(deno_opts)
+ 
+ nvim_lsp.intelephense.setup({
+   capabilities = capabilities,
+ })
+ local capabilities = vim.lsp.protocol.make_client_capabilities()
+ capabilities.textDocument.completion.completionItem.snippetSupport = true
+ nvim_lsp.html.setup ({
+   capabilities = capabilities,
+ })
+ nvim_lsp.cssls.setup ({
+   capabilities = capabilities,
+ })
+
+
+'''
