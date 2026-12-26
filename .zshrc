@@ -31,7 +31,7 @@ HISTFILE=~/.zhistory
 HISTSIZE=1000
 SAVEHIST=500
 #export EDITOR=/usr/bin/nano
-export EDITOR=vim
+#export EDITOR=vim
 #export VISUAL=/usr/bin/nano
 #export TERMINAL=urxvt
 WORDCHARS=${WORDCHARS//\/[&.;]}                                 # Don't consider certain characters part of the word
@@ -86,6 +86,7 @@ alias cdp='cd ~/Public'
 alias cdl='cd ~/Downloads'
 alias cdt='cd ~/Templates'
 alias cdot='cd ~/dotfiles'
+alias mountDD='sudo mount -t cifs //DONGO2020/Download /mnt/DONGO/Download -o credentials=/home/hikaru/.smbcredentials,vers=3.0,uid=$(id -u),gid=$(id -g),iocharset=utf8'
 
 ## alias sudo+'sudo -E'
 
